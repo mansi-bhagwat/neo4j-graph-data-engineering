@@ -27,4 +27,7 @@ A lightweight Neo4j graph prototype modeling an IKEA-inspired retail catalog to 
 * **What Worked:** Validated multi-hop path traversals (`Customer -> Product <- Customer -> Product`) and attribute-based filtering on a small, human-readable graph.
 * **Next Step / Limitation:** Moving from manual Cypher seed scripts (`CREATE`) to an automated Python ETL pipeline using `MERGE`, uniqueness constraints, and indexes on a larger dataset.
 
-Data model (Graph view)
+## Data model (Graph view)
+
+<img width="980" height="618" alt="image" src="https://github.com/user-attachments/assets/63eb74ef-8a53-4bb7-967e-f5cb712bc60d" />
+

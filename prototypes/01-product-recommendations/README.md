@@ -31,7 +31,7 @@ A lightweight Neo4j graph prototype modeling an IKEA-inspired retail catalog to 
 
 <img width="980" height="618" alt="image" src="https://github.com/user-attachments/assets/63eb74ef-8a53-4bb7-967e-f5cb712bc60d" />
 
-## Query
+## View all nodes and relationships in Query Panel
 <img width="935" height="392" alt="image" src="https://github.com/user-attachments/assets/5c9186de-d1f7-46c1-a865-8b525bd2fec9" />
 
 

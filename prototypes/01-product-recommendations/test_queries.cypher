@@ -6,3 +6,7 @@ DETACH DELETE n
 // show all the node types currently stored.
 CALL db.labels()
 
+// To see data visually
+MATCH p = (n)-[r]-(m)
+RETURN p
+LIMIT 50 // optional if want to see all nodes and relationships

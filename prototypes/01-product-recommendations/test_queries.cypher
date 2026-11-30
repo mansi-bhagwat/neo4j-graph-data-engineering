@@ -31,6 +31,9 @@ RETURN p.name, count(c) AS customerCount
 ORDER BY customerCount DESC
 
 // 3. Which products have customers viewed but not yet purchased?
+MATCH (c:Customer)-[:VIEWED]->(p:Product)
+WHERE NOT (c)-[:PURCHASED]->(p)
+RETURN c.name, p.name
 
 // Which supplier countries are providing the most products to your catalog?
 MATCH (p:Product)-[:SUPPLIED_BY]->(s:Supplier)
@@ -40,3 +43,27 @@ ORDER BY productsSupplied DESC
 // NOTE: Cypher keywords like MATCH, RETURN, and ORDER BY are not case-sensitive—you can write them in lowercase, uppercase, or mixed case. 
 // So match, Match, or MATCH all work the same. However, node labels, relationship types, and property names ARE case-sensitive. 
 // So :Product is different from :product, and p.name is different from p.NAME
+
+// Which products are in the same category, so you could suggest them together?
+// This shows pairs of products in the same category—for example, two furniture items or two linen items that could be bundled or recommended together.
+// find two different products in the same category and show them as a recommendation pair.
+/* example  you'd see-
+MARKUS Chair + Furniture + MALM Bed Frame
+MARKUS Chair + Furniture + TIDAFORS Sofa
+ULLVIDE Bedsheet + Linen + DVALA Pillowcover
+*/
+
+// SQL equivalent
+/*
+SELECT p1.name AS product1, c.name AS category, p2.name AS product2
+FROM Product p1
+JOIN Category c ON p1.category_id = c.id
+JOIN Product p2 ON p2.category_id = c.id
+WHERE p1.id < p2.id
+*/
+
+// cypher equivalent
+MATCH p = (prod1:Product)-[:IN_CATEGORY]->(cat:Category)<-[:IN_CATEGORY]-(prod2:Product)
+WHERE prod1.id < prod2.id
+RETURN p
+LIMIT 20

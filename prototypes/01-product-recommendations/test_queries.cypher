@@ -10,3 +10,7 @@ CALL db.labels()
 MATCH p = (n)-[r]-(m)
 RETURN p
 LIMIT 50 // optional if want to see all nodes and relationships
+
+// see just one part of the model— for example, only customer purchases
+MATCH p = (c:Customer)-[r:PURCHASED]-(m:Product)
+RETURN p

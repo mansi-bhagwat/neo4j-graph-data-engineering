@@ -63,6 +63,8 @@ WHERE p1.id < p2.id
 */
 
 // cypher equivalent
+// WHERE prod1.id < prod2.id prevents duplicate pairs. Without it, you'd get the same recommendation twice—once as "Chair + Bed" and again as "Bed + Chair". 
+// The < comparison ensures each pair appears only once.
 MATCH p = (prod1:Product)-[:IN_CATEGORY]->(cat:Category)<-[:IN_CATEGORY]-(prod2:Product)
 WHERE prod1.id < prod2.id
 RETURN p

@@ -72,6 +72,16 @@ MATCH (p:Product)<-[:ABOUT]-(r:Review)
 RETURN p.name, avg(toFloat(r.stars)) AS averageRating, count(r) AS reviewCount
 ORDER BY averageRating DESC
 
+// 10.1 Identify loyal customers or supplier-based marketing opportunities.
+MATCH (c:Customer)-[:PURCHASED]->(p:Product)-[:SUPPLIED_BY]->(s:Supplier)
+RETURN c.name, s.country, count(p) AS productsBoughtFromSupplier
+ORDER BY productsBoughtFromSupplier DESC
+
+// 10.2 Visualize in graph, which suppliers are serving which customers through their purchases
+// to see 10.1 as graph, return the paths connecting customers to suppliers through products
+MATCH p = (c:Customer)-[:PURCHASED]->(prod:Product)-[:SUPPLIED_BY]->(s:Supplier)
+RETURN p
+
 // Which supplier countries are providing the most products to your catalog?
 MATCH (p:Product)-[:SUPPLIED_BY]->(s:Supplier)
 RETURN s.country, count(p) AS productsSupplied

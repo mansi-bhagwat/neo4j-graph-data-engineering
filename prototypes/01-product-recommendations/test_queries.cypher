@@ -107,6 +107,22 @@ MATCH (c1:Customer)-[:SAVED]->(p:Product)<-[:PURCHASED]-(c2:Customer)
 WHERE c1.id <> c2.id
 RETURN c1.name, p.name, c2.name
 
+// 13. product pairs are frequently bought together across multiple orders—your most popular bundles. 
+// It's useful for recommendations because a pair that appears in 5 orders is a stronger signal than a pair that appears in just 1 order.
+MATCH (prod1:Product)<-[:CONTAINS]-(o:Order)-[:CONTAINS]->(prod2:Product)
+WHERE prod1.id < prod2.id
+RETURN prod1.name, prod2.name, count(o) AS ordersWithBoth
+ORDER BY ordersWithBoth DESC
+
+// SQL equivalent
+SELECT p1.name, p2.name, COUNT(o.id) AS ordersWithBoth
+FROM Product p1
+JOIN Order o ON o.id = p1.order_id
+JOIN Product p2 ON p2.order_id = o.id
+WHERE p1.id < p2.id
+GROUP BY p1.name, p2.name
+ORDER BY ordersWithBoth DESC
+
 // Which supplier countries are providing the most products to your catalog?
 MATCH (p:Product)-[:SUPPLIED_BY]->(s:Supplier)
 RETURN s.country, count(p) AS productsSupplied

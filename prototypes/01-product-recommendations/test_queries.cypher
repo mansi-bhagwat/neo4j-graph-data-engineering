@@ -82,6 +82,31 @@ ORDER BY productsBoughtFromSupplier DESC
 MATCH p = (c:Customer)-[:PURCHASED]->(prod:Product)-[:SUPPLIED_BY]->(s:Supplier)
 RETURN p
 
+// 11. Find customer recommendations based on shared purchases. 
+// Which customers bought similar products, and what else could you recommend to them?
+MATCH p = (c1:Customer)-[:PURCHASED]->(prod:Product)<-[:PURCHASED]-(c2:Customer)
+WHERE c1.id < c2.id // prevents duplicate pairs (Customer A + Customer B appearing twice as Customer B + Customer A).
+RETURN p
+LIMIT 20
+
+// 12. Which customers have saved products that other customers have purchased?
+
+/* Note 1: we don't add "where c1.id < c2.id" because both customers are locked into different roles by the query itself. 
+But what if you get "Bob saved Chair, Amy purchased Chair" and then "Amy saved Chair, Bob purchased Chair"
+ie, both amy and bob saved and then purchased the chair?
+for a recommendation query, both rows are actually useful information:
+Amy saved it, Bob bought it → recommend to Amy
+Bob saved it, Amy bought it → recommend to Bob
+So in this case, you don't really need the WHERE clause to specify which customer's action came first. 
+The duplicates are actually separate, valid recommendations! */
+
+/* Note 2: we should add c1.id <> c2.id to prevent same customer both saved AND purchased the same product (appearing as two different rows)
+Amy saved chair and amy purchased chair */
+
+MATCH (c1:Customer)-[:SAVED]->(p:Product)<-[:PURCHASED]-(c2:Customer)
+WHERE c1.id <> c2.id
+RETURN c1.name, p.name, c2.name
+
 // Which supplier countries are providing the most products to your catalog?
 MATCH (p:Product)-[:SUPPLIED_BY]->(s:Supplier)
 RETURN s.country, count(p) AS productsSupplied

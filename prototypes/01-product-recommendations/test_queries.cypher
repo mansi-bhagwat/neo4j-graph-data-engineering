@@ -56,6 +56,22 @@ match (c:Customer)-[r:VIEWED|PURCHASED|SAVED]->(p:Product)
 where c.name = "Amy"
 return c.name, type(r) as interactionType, p.name
 
+// 8.1 See which products are in each order
+// 8 records returned in table, graph is same
+MATCH p = (prod1:Product)<-[:CONTAINS]-(o:Order)
+RETURN p
+
+// 8.2 See which products were bought together as part of same order.
+// 4 records returned in table, graph is same
+MATCH p = (prod1:Product)<-[:CONTAINS]-(o:Order)-[:CONTAINS]->(prod2:Product)
+WHERE prod1.id < prod2.id
+RETURN p
+
+// 9. See which products customers love most.
+MATCH (p:Product)<-[:ABOUT]-(r:Review)
+RETURN p.name, avg(toFloat(r.stars)) AS averageRating, count(r) AS reviewCount
+ORDER BY averageRating DESC
+
 // Which supplier countries are providing the most products to your catalog?
 MATCH (p:Product)-[:SUPPLIED_BY]->(s:Supplier)
 RETURN s.country, count(p) AS productsSupplied

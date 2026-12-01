@@ -35,6 +35,27 @@ MATCH (c:Customer)-[:VIEWED]->(p:Product)
 WHERE NOT (c)-[:PURCHASED]->(p)
 RETURN c.name, p.name
 
+// 4. Find items are on your customers' wishlists (products saved for later)
+match (c:Customer)-[:SAVED]->(p:Product)
+return c.name, p.name, p.price
+order by p.price desc
+
+// 5. Which customers have interacted with the most products—either by viewing, purchasing, or saving them.
+// show your most engaged customers.
+match (c:Customer)-[r:VIEWED|PURCHASED|SAVED]->(p:Product)
+RETURN c.name, count(p) as productsInteracted
+order by productsInteracted desc
+
+// 6. See most engaged customer Amy's interactions with all products as a graph
+MATCH p = (c:Customer)-[r:VIEWED|PURCHASED|SAVED]->(prod:Product)
+WHERE c.name = "Amy"
+RETURN p
+
+// 7.  See most engaged customer Amy's interactions with all products as a table
+match (c:Customer)-[r:VIEWED|PURCHASED|SAVED]->(p:Product)
+where c.name = "Amy"
+return c.name, type(r) as interactionType, p.name
+
 // Which supplier countries are providing the most products to your catalog?
 MATCH (p:Product)-[:SUPPLIED_BY]->(s:Supplier)
 RETURN s.country, count(p) AS productsSupplied
